@@ -1,0 +1,22 @@
+#include <stdio.h>
+
+enum MenuChoice {
+    ADD = 1,
+    SUBTRACT,
+    MULTIPLY
+};
+
+int main(void) {
+    int choice;
+    double a, b;
+    printf("1. ADD  2. SUBTRACT  3. MULTIPLY\nEnter choice and two numbers: ");
+    if (scanf("%d %lf %lf", &choice, &a, &b) != 3) return 1;
+
+    switch ((enum MenuChoice)choice) {
+        case ADD:      printf("Result: %.2f\n", a + b); break;
+        case SUBTRACT: printf("Result: %.2f\n", a - b); break;
+        case MULTIPLY: printf("Result: %.2f\n", a * b); break;
+        default:       printf("Invalid choice\n"); break;
+    }
+    return 0;
+}

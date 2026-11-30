@@ -1,0 +1,14 @@
+#include <stdio.h>
+
+enum Priority {
+    P_LOW = 1,
+    P_MED = 5,
+    P_HIGH = 10
+};
+
+int main(void) {
+    enum Priority p = P_HIGH;
+    int stored = p + 2; // implicitly converts to int
+    printf("Enum value as int: %d, after arithmetic: %d\n", (int)p, stored);
+    return 0;
+}
