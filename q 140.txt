@@ -1,0 +1,20 @@
+#include <stdio.h>
+
+enum Gender {
+    MALE,
+    FEMALE,
+    OTHER
+};
+
+struct Person {
+    char name[100];
+    enum Gender gender;
+};
+
+int main(void) {
+    struct Person person = {"Aarav", MALE};
+    const char *gender_str[] = {"Male", "Female", "Other"};
+
+    printf("Name: %s, Gender: %s\n", person.name, gender_str[person.gender]);
+    return 0;
+}
