@@ -1,0 +1,29 @@
+#include <stdio.h>
+
+int main(void) {
+    char src_name[256], dst_name[256];
+    if (scanf("%255s %255s", src_name, dst_name) != 2) return 1;
+
+    FILE *src = fopen(src_name, "r");
+    if (src == NULL) {
+        perror("Error opening source file");
+        return 1;
+    }
+
+    FILE *dst = fopen(dst_name, "w");
+    if (dst == NULL) {
+        perror("Error opening destination file");
+        fclose(src);
+        return 1;
+    }
+
+    int ch;
+    while ((ch = fgetc(src)) != EOF) {
+        fputc(ch, dst);
+    }
+
+    fclose(src);
+    fclose(dst);
+    printf("File copied successfully.\n");
+    return 0;
+}
