@@ -1,0 +1,72 @@
+#include <stdio.h>
+#include <string.h>
+
+// Enum to represent employee departments
+enum Department {
+    ENGINEERING = 1,
+    HR,
+    FINANCE,
+    MARKETING
+};
+
+// Nested structure for joining date
+struct Date {
+    int day;
+    int month;
+    int year;
+};
+
+// Main structure for Employee
+struct Employee {
+    int id;
+    char name[50];
+    float salary;
+    enum Department dept;
+    struct Date joiningDate;
+};
+
+// Helper function to convert enum value to readable string
+const char* getDepartmentName(enum Department dept) {
+    switch (dept) {
+        case ENGINEERING: return "Engineering";
+        case HR:          return "Human Resources";
+        case FINANCE:     return "Finance";
+        case MARKETING:   return "Marketing";
+        default:          return "Unknown";
+    }
+}
+
+int main() {
+    struct Employee emp;
+
+    // Input employee details
+    printf("Enter Employee ID: ");
+    scanf("%d", &emp.id);
+
+    printf("Enter Employee Name: ");
+    scanf(" %49[^\n]", emp.name);
+
+    printf("Enter Salary: ");
+    scanf("%f", &emp.salary);
+
+    printf("Select Department (1: Engineering, 2: HR, 3: Finance, 4: Marketing): ");
+    int deptChoice;
+    scanf("%d", &deptChoice);
+    emp.dept = (enum Department)deptChoice;
+
+    printf("Enter Joining Date (DD MM YYYY): ");
+    scanf("%d %d %d", &emp.joiningDate.day, &emp.joiningDate.month, &emp.joiningDate.year);
+
+    // Print employee details
+    printf("\n--- Employee Details ---\n");
+    printf("ID           : %d\n", emp.id);
+    printf("Name         : %s\n", emp.name);
+    printf("Salary       : %.2f\n", emp.salary);
+    printf("Department   : %s\n", getDepartmentName(emp.dept));
+    printf("Joining Date : %02d/%02d/%04d\n",
+           emp.joiningDate.day,
+           emp.joiningDate.month,
+           emp.joiningDate.year);
+
+    return 0;
+}

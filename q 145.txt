@@ -1,0 +1,32 @@
+#include <stdio.h>
+
+struct Student {
+    char name[100];
+    int roll_no;
+    float marks;
+};
+
+struct Student getTopStudent(struct Student arr[], int n) {
+    int best = 0;
+    for (int i = 1; i < n; i++) {
+        if (arr[i].marks > arr[best].marks) {
+            best = i;
+        }
+    }
+    return arr[best];
+}
+
+int main(void) {
+    int n;
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+
+    struct Student arr[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%99s %d %f", arr[i].name, &arr[i].roll_no, &arr[i].marks);
+    }
+
+    struct Student top = getTopStudent(arr, n);
+    printf("Topper -> Name: %s | Roll No: %d | Marks: %.2f\n",
+           top.name, top.roll_no, top.marks);
+    return 0;
+}
