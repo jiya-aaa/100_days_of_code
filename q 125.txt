@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <string.h>
+
+int main(void) {
+    char filename[256], text[1005];
+    printf("Enter filename: ");
+    if (scanf("%255s", filename) != 1) return 1;
+    getchar(); // consume trailing newline
+
+    printf("Enter line to append: ");
+    if (!fgets(text, sizeof(text), stdin)) return 1;
+
+    FILE *fp = fopen(filename, "a");
+    if (fp == NULL) {
+        perror("Error opening file");
+        return 1;
+    }
+
+    fputs(text, fp);
+    fclose(fp);
+    printf("Text appended successfully.\n");
+    return 0;
+}

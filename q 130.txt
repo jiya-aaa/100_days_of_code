@@ -1,0 +1,40 @@
+#include <stdio.h>
+
+int main(void) {
+    int n;
+    printf("Enter number of students: ");
+    if (scanf("%d", &n) != 1 || n <= 0) return 1;
+
+    FILE *fp = fopen("students.txt", "w");
+    if (fp == NULL) {
+        perror("Error opening students.txt");
+        return 1;
+    }
+
+    for (int i = 0; i < n; i++) {
+        char name[100];
+        int roll;
+        float marks;
+        printf("Enter name, roll number, marks: ");
+        scanf("%99s %d %f", name, &roll, &marks);
+        fprintf(fp, "%s %d %.2f\n", name, roll, marks);
+    }
+    fclose(fp);
+
+    fp = fopen("students.txt", "r");
+    if (fp == NULL) {
+        perror("Error reading students.txt");
+        return 1;
+    }
+
+    printf("\nStored Student Records:\n");
+    char name[100];
+    int roll;
+    float marks;
+    while (fscanf(fp, "%99s %d %f", name, &roll, &marks) == 3) {
+        printf("Name: %s | Roll No: %d | Marks: %.2f\n", name, roll, marks);
+    }
+
+    fclose(fp);
+    return 0;
+}
